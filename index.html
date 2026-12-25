@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Language Buddy</title>
+<meta name="description" content="Beginner Spanish and French lessons, one step at a time.">
+<style>
+:root{color-scheme:light;--bg:#eef2ff;--card:#fff;--ink:#17204a;--line:#c5cdf0;--acc:#c62f4b;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#11162e;--card:#1b2244;--ink:#eef0ff;--line:#38427a;--acc:#ff8095;--on:#17204a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#11162e;--card:#1b2244;--ink:#eef0ff;--line:#38427a;--acc:#ff8095;--on:#17204a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1rem}
+h1{margin:.2rem 0;font-size:1.8rem}
+nav{display:flex;gap:.5rem;margin:.7rem 0;flex-wrap:wrap}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:.7rem;padding:.55rem .9rem}
+button{cursor:pointer}
+button[aria-pressed=true],.go{background:var(--acc);border-color:var(--acc);color:var(--on)}
+#card{width:100%;min-height:11rem;font-size:1.7rem}
+.opt{display:block;width:100%;margin:.4rem 0;text-align:left}
+#log{min-height:12rem;max-height:50vh;overflow:auto}
+#log p{background:var(--card);border-radius:.7rem;padding:.6rem .8rem;white-space:pre-wrap}
+#log p.me{margin-left:2rem;border:2px solid var(--acc)}
+form{display:flex;gap:.5rem}input{flex:1;min-width:0}
+</style>
+</head>
+<body>
+<main>
+<h1>Language Buddy</h1>
+<p id="status" role="status">Loading your progress…</p>
+<section id="view"></section>
+</main>
+<script>
+const C={
+Spanish:[["Greetings","Hola=Hello|Adiós=Goodbye|Gracias=Thank you|Por favor=Please|Lo siento=I’m sorry"],["At the café","Agua=Water|Café=Coffee|Pan=Bread|La cuenta=The bill|Quiero=I want"],["Getting around","¿Dónde está?=Where is it?|Izquierda=Left|Derecha=Right|Tren=Train|Calle=Street"]],
+French:[["Greetings","Bonjour=Hello|Au revoir=Goodbye|Merci=Thank you|S’il vous plaît=Please|Désolé=Sorry"],["At the café","Eau=Water|Café=Coffee|Pain=Bread|L’addition=The bill|Je voudrais=I would like"],["Getting around","Où est-ce ?=Where is it?|Gauche=Left|Droite=Right|Train=Train|Rue=Street"]]};
+let P={lang:"",done:{Spanish:0,French:0}},step=0,queue=[];
+const $=s=>document.querySelector(s);
+const el=(t,x,on,c)=>{const e=document.createElement(t);e.textContent=x||"";if(on)e.onclick=on;if(c)e.className=c;return e};
+const show=(...n)=>$("#view").replaceChildren(...n);
+function load(){
+try{const x=JSON.parse(localStorage.getItem("lb2"));if(x&&x.done)P=x}catch(e){}
+$("#status").textContent="Your progress is saved in this browser.";home()}
+function save(){try{localStorage.setItem("lb2",JSON.stringify(P))}catch(e){$("#status").textContent="This browser isn’t saving your progress."}}
+function home(){
+if(!P.lang)return show(el("h2","Which language first?"),...Object.keys(C).map(l=>el("button",l,()=>{P.lang=l;save();home()},"opt")));
+const n=P.done[P.lang],L=C[P.lang];
+show(el("h2",P.lang+": "+n+" of "+L.length+" lessons done"),
+el("button",n<L.length?"Start lesson "+(n+1)+": "+L[n][0]:"Review a lesson",()=>start(n<L.length?n:Math.random()*L.length|0),"opt go"),
+el("button","Switch language",()=>{P.lang="";home()},"opt"))}
+function start(k){
+const w=C[P.lang][k][1].split("|").map(x=>x.split("="));
+queue=[...w.map(a=>["learn",a]),...[...w].sort(()=>Math.random()-.5).map(a=>["quiz",a]),["talk",w]].map(q=>[...q,w,k]);step=0;next()}
+function next(){
+const [type,a,w,k]=queue[step];
+const top=el("p","Step "+(step+1)+" of "+queue.length),go=()=>{step++;next()},quit=el("button","Back to home",home,"opt");
+if(type==="learn")return show(top,el("h2",a[0]),el("p","Means “"+a[1]+"”. Say it out loud three times."),el("button","I said it",go,"opt go"),quit);
+if(type==="quiz"){
+const msg=el("p"),cont=el("button","Continue",go,"opt go");cont.hidden=true;let done=false;
+const opts=[a,...w.filter(x=>x!==a).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);
+return show(top,el("h2","What does “"+a[0]+"” mean?"),...opts.map(o=>el("button",o[1],()=>{
+if(done)return;done=true;cont.hidden=false;
+if(o===a)msg.textContent="Correct!";else{msg.textContent="It means “"+a[1]+"”. You’ll see it again.";queue.splice(queue.length-1,0,queue[step])}},"opt")),msg,cont,quit)}
+show(top,el("h2","Your turn"),el("p","Say or write one short sentence using a word from this lesson: "+a.map(x=>x[0]).join(", ")),el("button","Finish lesson",()=>{if(k===P.done[P.lang]){P.done[P.lang]++;save()}home()},"opt go"),quit)}
+load();
+</script>
+</body>
+</html>
