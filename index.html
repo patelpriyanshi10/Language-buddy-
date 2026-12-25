@@ -43,6 +43,9 @@ function load(){
 try{const x=JSON.parse(localStorage.getItem("lb2"));if(x&&x.done)P=x}catch(e){}
 $("#status").textContent="Your progress is saved in this browser.";home()}
 function save(){try{localStorage.setItem("lb2",JSON.stringify(P))}catch(e){$("#status").textContent="This browser isn’t saving your progress."}}
+function say(t){
+if(!window.speechSynthesis){alert("This browser can’t play sound. Try opening the site in Chrome.");return}
+speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=P.lang==="French"?"fr-FR":"es-ES";u.rate=.85;speechSynthesis.speak(u)}
 function home(){
 if(!P.lang)return show(el("h2","Which language first?"),...Object.keys(C).map(l=>el("button",l,()=>{P.lang=l;save();home()},"opt")));
 const n=P.done[P.lang],L=C[P.lang];
@@ -55,7 +58,7 @@ queue=[...w.map(a=>["learn",a]),...[...w].sort(()=>Math.random()-.5).map(a=>["qu
 function next(){
 const [type,a,w,k]=queue[step];
 const top=el("p","Step "+(step+1)+" of "+queue.length),go=()=>{step++;next()},quit=el("button","Back to home",home,"opt");
-if(type==="learn")return show(top,el("h2",a[0]),el("p","Means “"+a[1]+"”. Say it out loud three times."),el("button","I said it",go,"opt go"),quit);
+if(type==="learn")return show(top,el("h2",a[0]),el("p","Means “"+a[1]+"”. Say it out loud three times."),el("button","🔊 Hear it",()=>say(a[0]),"opt"),el("button","I said it",go,"opt go"),quit);
 if(type==="quiz"){
 const msg=el("p"),cont=el("button","Continue",go,"opt go");cont.hidden=true;let done=false;
 const opts=[a,...w.filter(x=>x!==a).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);
