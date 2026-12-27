@@ -63,13 +63,43 @@ footer{text-align:center;color:var(--muted);font-size:.85rem}
 .unit{display:block;width:100%;margin-top:12px}.unit:disabled{opacity:.75}progress{width:100%;accent-color:var(--accent);margin-bottom:16px}
 [hidden]{display:none!important}
 .score{max-width:20rem;margin:0 auto 28px;padding:10px 18px;font-size:.9rem}.score div{display:flex;justify-content:space-between;padding:4px 0}
+#world{position:fixed;inset:0;z-index:55;overflow-y:auto;padding-bottom:90px;animation:portal 1.2s ease-out}
+@keyframes portal{from{clip-path:circle(0 at 50% 50%);transform:scale(2) rotate(8deg);filter:blur(12px)}to{clip-path:circle(150% at 50% 50%);transform:none;filter:none}}
+#world.es{background:#f6efe4}#world.fr{background:#4a2418}
+.awning{padding:22px 10px 30px;text-align:center;font:700 1.3rem Georgia,serif;-webkit-mask:radial-gradient(14px at 50% 100%,#0000 98%,#000) 50% 100%/28px 100%}
+.es .awning{background:#19b5b0;color:#fff}.fr .awning{background:#fffaf0;color:#1f5c3a;border-top:14px dotted #3f7d4a}
+.wall{display:flex;justify-content:space-around;padding:14px}
+.wall span{width:28%;height:110px;border-radius:60px 60px 6px 6px}
+.es .wall span{border-bottom:14px solid #a9744f;background:repeating-linear-gradient(#fff 0 30px,#a9744f 30px 35px)}
+.fr .wall span{border:5px solid #d4a84b;background:linear-gradient(120deg,#cfd8d6,#8d9b9c 45%,#e8eeec 55%,#97a3a3)}
+.people{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.fr .people{background:repeating-linear-gradient(90deg,#a3151f 0 46px,#7d0e17 46px 52px)}
+.orb{position:relative;flex:none;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0f4,#ffb3c9 55%,#e9829f);box-shadow:0 0 30px #ff9fbf;animation:floatOrb 4s ease-in-out infinite}
+.orb i{position:absolute;top:40px;left:27px;width:8px;height:11px;border-radius:50%;background:#3a1c24;box-shadow:-7px 12px 0 2px #ff7eb655}
+.orb i+i{left:57px;box-shadow:7px 12px 0 2px #ff7eb655}.orb b{position:absolute;bottom:-4px;left:34px}
+.bubble{background:#fff;color:#2a1620;border-radius:18px;padding:12px 16px;font-weight:600}
+.table{margin:0 auto;width:80%;padding:12px;text-align:center;font-size:2rem;border-radius:50%;background:#fff;border:5px solid #c8a15a}
+.sheet{margin:16px;padding:16px;border-radius:22px;background:#1d1420ee}
+.tabs{display:none}@media(max-width:820px){.tabs{display:flex;justify-content:space-around;position:fixed;left:12px;right:84px;bottom:12px;z-index:50;padding:12px;border-radius:99px;background:#2a1f33ee}.tabs a{color:#fff;text-decoration:none;font-size:.85rem}}
+#scnBox .glass-transcript{margin-top:0;text-align:left}
+#scnBox .transcript-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.scn-log{display:flex;flex-direction:column;gap:8px;max-height:210px;overflow-y:auto;margin-bottom:12px}
+.scn-log .glass-transcript{padding:10px 14px;opacity:.78;cursor:pointer}
+.scn-log .glass-transcript:hover{opacity:1}
+.scn-log .scn-me{background:rgba(255,126,182,.1);border-color:rgba(255,126,182,.35)}
+.scn-audio{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:3px 10px;font-size:.72rem;cursor:pointer}
+.scn-choice{text-align:left;border-radius:16px;padding:12px 16px;line-height:1.35}
+.scn-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--accent);text-transform:uppercase;margin-bottom:4px}
+.scn-main{display:block;font-size:.98rem;font-weight:600;color:#fff}
+.scn-sub{display:block;font-size:.82rem;color:var(--muted);margin-top:2px;font-weight:400}
+.chrome-button .scn-main,.chrome-button .scn-sub,.chrome-button .scn-tag{color:#1c1020}
 </style>
 </head>
 <body>
 <div class="container">
 <nav class="nav">
 <div class="logo"><span class="logo-dot"></span> Language Buddy</div>
-<div class="nav-links"><a href="#practice">Learn</a><a href="#duel">Duel</a><a href="#features">Features</a><a href="#start">Get Started</a></div>
+<div class="nav-links"><a href="#classroom">Class</a><a href="#practice">Practise</a><a href="#scenarios">Scenarios</a><a href="#duel">Duel</a><a href="#features">Features</a><a href="#start">Get Started</a></div>
 <a href="#start" class="chrome-button">Start Free</a>
 </nav>
 <section class="hero">
@@ -92,9 +122,17 @@ footer{text-align:center;color:var(--muted);font-size:.85rem}
 </div>
 </div>
 </section>
+<section id="classroom" class="practice-section">
+<div class="section-head"><div class="section-tag">Learn it like in class</div><h2 class="section-title metallic-text">Classroom</h2></div>
+<div class="glass-card flashcard-wrap" id="room"></div>
+</section>
 <section id="practice" class="practice-section">
 <div class="section-head"><div class="section-tag">Start from zero</div><h2 class="section-title metallic-text">Your learning path</h2></div>
 <div class="glass-card flashcard-wrap" id="course"></div>
+</section>
+<section id="scenarios" class="practice-section">
+<div class="section-head"><div class="section-tag">Real-World Dialogues</div><h2 class="section-title metallic-text">Scenarios</h2></div>
+<div class="glass-card flashcard-wrap" id="scnBox"></div>
 </section>
 <section id="duel" class="practice-section">
 <div class="section-head"><div class="section-tag">Race the bot</div><h2 class="section-title metallic-text">Duel</h2></div>
@@ -104,9 +142,9 @@ footer{text-align:center;color:var(--muted);font-size:.85rem}
 <div class="section-head"><div class="section-tag">Platform Features</div><h2 class="section-title metallic-text">Built for real fluency</h2></div>
 <div class="bento">
 <div class="glass-card bento-card col-7"><div class="card-label">01 // Listening</div><div class="card-title">Hear Every Phrase</div><div class="card-desc">Tap to listen, then repeat it out loud.</div><div class="wave" id="wave"></div></div>
-<div class="glass-card bento-card col-5"><div class="card-label">02 // Coming Soon</div><div class="card-title">Mastery Tiers</div><div class="card-desc">Level up from Bronze to Chrome as you practise.</div><div class="rank-plate"><span>TIER IV • CHROME</span><span>PREVIEW</span></div></div>
-<div class="glass-card bento-card col-5"><div class="card-label">03 // Coming Soon</div><div class="card-title">Real-World Scenarios</div><div class="card-desc">Order food in Madrid or book a hotel in Paris.</div></div>
-<div class="glass-card bento-card col-7"><div class="card-label">04 // Coming Soon</div><div class="card-title">5-Minute Daily Drills</div><div class="card-desc">Bring back words before you forget them.</div></div>
+<div class="glass-card bento-card col-5"><div class="card-label">02 // Your Tier</div><div class="card-title">Mastery Tiers</div><div class="card-desc">Level up from Bronze to Chrome as you practise.</div><div class="rank-plate"><span id="tier">BRONZE</span><span id="next"></span></div></div>
+<div class="glass-card bento-card col-7"><div class="card-label">03 // Review</div><div class="card-title">Mistake Review</div><div class="card-desc">Practise the words you missed.</div></div>
+<div class="glass-card bento-card col-5"><div class="card-label">04 // Real-World</div><div class="card-title">Interactive Dialogues</div><div class="card-desc">Navigate cafés, hotels and stations across branching turns.</div></div>
 </div>
 </section>
 <section id="start" class="glass-card cta-box">
@@ -115,6 +153,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem}
 <a href="#practice" class="chrome-button">Start Practising</a>
 </section>
 <div class="glass-card score" id="board"></div>
+<div class="tabs"><a href="#classroom">🎓 Class</a><a href="#practice">📚 Practise</a><a href="#scenarios">💬 Talk</a><a href="#duel">⚔️ Duel</a><a href="#board">🏆 Score</a></div>
 <footer>© 2026 Language Buddy</footer>
 </div>
 <script>
@@ -123,48 +162,243 @@ es:{main:"«¿Me pones un café solo, por favor?»",sub:'"Could I get a black co
 fr:{main:"« Je vais prendre un espresso, merci. »",sub:'"I’ll have an espresso, thanks."',speech:"Je vais prendre un espresso, merci",langCode:"fr-FR"}
 };
 let currentLang="es";
-function setLang(code,btn){currentLang=code;document.querySelectorAll(".lang-pill").forEach(p=>p.classList.remove("active"));btn.classList.add("active");phraseMain.textContent=phrases[code].main;phraseSub.textContent=phrases[code].sub;path();lobby()}
+function setLang(code,btn){currentLang=code;document.querySelectorAll(".lang-pill").forEach(p=>p.classList.remove("active"));btn.classList.add("active");phraseMain.textContent=phrases[code].main;phraseSub.textContent=phrases[code].sub;classes();path();scnLobby();lobby()}
 function speakCurrentPhrase(){try{speechSynthesis.cancel();const m=new SpeechSynthesisUtterance(phrases[currentLang].speech);m.lang=phrases[currentLang].langCode;speechSynthesis.speak(m)}catch(e){}}
-const UNITS=["First words","Numbers","About me","Family","Food"];
+const UNITS=["First words","Numbers","About me","Family","Food","Colours","Days","Daily routine","Travel"];
 const DATA={
-es:["Hola=Hello|Adiós=Goodbye|Sí=Yes|No=No|Gracias=Thank you","Uno=One|Dos=Two|Tres=Three|Cuatro=Four|Cinco=Five","Yo soy=I am|Me llamo=My name is|Tú eres=You are|Estoy bien=I am fine|Tengo=I have","La madre=The mother|El padre=The father|La hermana=The sister|El hermano=The brother|La familia=The family","El agua=The water|El pan=The bread|La leche=The milk|La manzana=The apple|Quiero=I want"],
-fr:["Bonjour=Hello|Au revoir=Goodbye|Oui=Yes|Non=No|Merci=Thank you","Un=One|Deux=Two|Trois=Three|Quatre=Four|Cinq=Five","Je suis=I am|Je m’appelle=My name is|Tu es=You are|Ça va bien=I am fine|J’ai=I have","La mère=The mother|Le père=The father|La sœur=The sister|Le frère=The brother|La famille=The family","L’eau=The water|Le pain=The bread|Le lait=The milk|La pomme=The apple|Je veux=I want"]};
+es:["Hola=Hello|Adiós=Goodbye|Sí=Yes|No=No|Gracias=Thank you","Uno=One|Dos=Two|Tres=Three|Cuatro=Four|Cinco=Five","Yo soy=I am|Me llamo=My name is|Tú eres=You are|Estoy bien=I am fine|Tengo=I have","La madre=The mother|El padre=The father|La hermana=The sister|El hermano=The brother|La familia=The family","El agua=The water|El pan=The bread|La leche=The milk|La manzana=The apple|Quiero=I want","Rojo=Red|Azul=Blue|Verde=Green|Negro=Black|Blanco=White","Lunes=Monday|Martes=Tuesday|Viernes=Friday|Hoy=Today|Mañana=Tomorrow","Me despierto=I wake up|Como=I eat|Trabajo=I work|Estudio=I study|Duermo=I sleep","El tren=The train|El billete=The ticket|La calle=The street|El hotel=The hotel|El aeropuerto=The airport"],
+fr:["Bonjour=Hello|Au revoir=Goodbye|Oui=Yes|Non=No|Merci=Thank you","Un=One|Deux=Two|Trois=Three|Quatre=Four|Cinq=Five","Je suis=I am|Je m’appelle=My name is|Tu es=You are|Ça va bien=I am fine|J’ai=I have","La mère=The mother|Le père=The father|La sœur=The sister|Le frère=The brother|La famille=The family","L’eau=The water|Le pain=The bread|Le lait=The milk|La pomme=The apple|Je veux=I want","Rouge=Red|Bleu=Blue|Vert=Green|Noir=Black|Blanc=White","Lundi=Monday|Mardi=Tuesday|Vendredi=Friday|Aujourd’hui=Today|Demain=Tomorrow","Je me réveille=I wake up|Je mange=I eat|Je travaille=I work|J’étudie=I study|Je dors=I sleep","Le train=The train|Le billet=The ticket|La rue=The street|L’hôtel=The hotel|L’aéroport=The airport"]};
 let done={es:0,fr:0},queue=[],step=0,unit=0,total=0;
 try{done={...done,...JSON.parse(localStorage.getItem("lbpath"))}}catch(e){}
 const mk=(t,x,c,f)=>{const e=document.createElement(t);e.textContent=x;e.className=c;if(f)e.onclick=f;return e};
 const mix=a=>[...a].sort(()=>Math.random()-.5);
-function say(t){try{speechSynthesis.cancel();const m=new SpeechSynthesisUtterance(t);m.lang=phrases[currentLang].langCode;m.rate=.85;speechSynthesis.speak(m)}catch(e){}}
+function say(t,rate){try{speechSynthesis.cancel();const m=new SpeechSynthesisUtterance(t);m.lang=phrases[currentLang].langCode;m.rate=rate||.85;speechSynthesis.speak(m)}catch(e){}}
 function path(){
-course.replaceChildren(mk("div",currentLang==="es"?"SPANISH":"FRENCH","card-label"),...UNITS.map((u,i)=>{const n=done[currentLang],b=mk("button",(i<n?"✓ ":i>n?"🔒 ":"★ ")+u,"unit "+(i===n?"chrome-button":"ghost-button"),()=>start(i));b.disabled=i>n;return b}))}
+course.replaceChildren(mk("div",currentLang==="es"?"SPANISH":"FRENCH","card-label"),...UNITS.map((u,i)=>{const n=done[currentLang],b=mk("button",(i<n?"✓ ":i>n?"🔒 ":"★ ")+u,"unit "+(i===n?"chrome-button":"ghost-button"),()=>start(i));b.disabled=i>n;return b}))
+const m=missed[currentLang].length;if(m)course.append(mk("button","🔁 Review mistakes ("+m+")","unit ghost-button",review))}
 function start(i){unit=i;const w=DATA[currentLang][i].split("|").map(x=>x.split("="));
-queue=[...w.map(x=>["learn",x]),...mix(w).map(x=>["meaning",x]),...mix(w).map(x=>["word",x])].map(q=>[...q,w]);total=queue.length;step=0;lesson()}
+queue=[...w.map(x=>["learn",x]),...mix(w).map(x=>["meaning",x]),...mix(w).map(x=>["word",x]),...(window.speechSynthesis?mix(w).slice(0,3).map(x=>["listen",x]):[]),["build",SENT[currentLang][i].split("=")]].map(q=>[...q,w]);total=queue.length;step=0;lesson()}
 function lesson(){
-if(step>=queue.length){if(unit===done[currentLang]){done[currentLang]++;try{localStorage.setItem("lbpath",JSON.stringify(done))}catch(e){}}
+if(step>=queue.length){mark();
+if(unit===done[currentLang]){done[currentLang]++;try{localStorage.setItem("lbpath",JSON.stringify(done))}catch(e){}}
 score();
 return course.replaceChildren(mk("div","🎉 Lesson complete!","flashcard-word"),mk("button","Continue","chrome-button",path))}
 const [type,x,w]=queue[step],bar=mk("progress","","");bar.max=queue.length;bar.value=step;
 const next=()=>{step++;lesson()},quit=mk("button","Quit","unit ghost-button",path);
-if(type==="learn")return course.replaceChildren(bar,mk("div","NEW WORD","card-label"),mk("div",x[0],"flashcard-word"),mk("div",x[1],"flashcard-hint"),mk("button","🔊 Hear it","unit ghost-button",()=>say(x[0])),mk("button","Got it","unit chrome-button",next),quit);
+if(type==="build"){const parts=x[0].split(" "),picked=[],line=mk("div","…","flashcard-word"),bank=mk("div","","card-actions"),msg=mk("div","","flashcard-hint");
+const draw=()=>{line.textContent=picked.map(i=>parts[i]).join(" ")||"…";bank.replaceChildren(...order.filter(i=>!picked.includes(i)).map(i=>mk("button",parts[i],"ghost-button",()=>{picked.push(i);draw();if(picked.length===parts.length){if(line.textContent===x[0]){say(x[0]);msg.textContent="✅ Correct!";course.insertBefore(mk("button","Continue","unit chrome-button",next),quit)}else msg.textContent="❌ Not quite. Tap Reset."}})))};
+const order=mix(parts.map((p,i)=>i)),reset=mk("button","Reset","unit ghost-button",()=>{if(msg.textContent.startsWith("✅"))return;picked.length=0;msg.textContent="";draw()});
+course.replaceChildren(bar,mk("div","Build: “"+x[1]+"”","card-title"),line,bank,msg,reset,quit);draw();return}
+if(type==="learn")return course.replaceChildren(bar,mk("div","NEW WORD","card-label"),...(step===0&&unit>=0?[mk("div","💡 "+TIPS[currentLang][unit],"flashcard-hint")]:[]),mk("div",x[0],"flashcard-word"),mk("div",x[1],"flashcard-hint"),mk("button","🔊 Hear it","unit ghost-button",()=>say(x[0])),mk("button","🐢 Slow","unit ghost-button",()=>say(x[0],.55)),mk("button","Got it","unit chrome-button",next),quit);
 const k=type==="meaning"?1:0,msg=mk("div","","flashcard-hint"),go=mk("button","Continue","unit chrome-button",next);go.hidden=true;let answered=false;
-const opts=mix([x,...mix(w.filter(y=>y!==x)).slice(0,2)]).map(o=>mk("button",o[k],"unit ghost-button",()=>{
+const opts=mix([x,...mix(w.filter(y=>y[0]!==x[0]&&y[1]!==x[1])).slice(0,2)]).map(o=>mk("button",o[k],"unit ghost-button",ev=>{
 if(answered)return;answered=true;go.hidden=false;
-if(o===x)msg.textContent="✅ Correct!";else{msg.textContent="❌ Answer: "+x[k]+". You’ll see it again.";queue.push(queue[step])}
-say(x[0])}));
-course.replaceChildren(bar,mk("div",k?"What does “"+x[0]+"” mean?":"How do you say “"+x[1]+"”?","card-title"),...opts,msg,go,quit)}
+const list=missed[currentLang],at=list.findIndex(m=>m[0]===x[0]);
+if(o===x){msg.textContent="✅ Correct!";if(unit<0&&at>-1){list.splice(at,1);keep("lbmiss",missed)}}else{if(at<0){list.push(x);keep("lbmiss",missed)}msg.textContent="❌ Answer: "+x[k]+". You’ll see it again.";queue.push(queue[step])}
+const btn=ev.currentTarget;btn.style.background=o===x?"#1f7a4d":"#a32d45";
+if(o!==x)[...course.querySelectorAll("button")].find(b=>b.textContent===x[k]).style.background="#1f7a4d";say(x[0])}));
+if(type==="listen")say(x[0]);
+course.replaceChildren(bar,mk("div",type==="listen"?"What did you hear?":k?"What does “"+x[0]+"” mean?":"How do you say “"+x[1]+"”?","card-title"),...(type==="listen"?[mk("button","🔊 Play again","unit chrome-button",()=>say(x[0]))]:[]),...opts,msg,go,quit)}
+
+const SCENARIOS={
+es:[
+{id:"es_cafe",title:"☕ Ordering at a Madrid Café",desc:"Order coffee or churros, pick your seat & pay",role:"Waiter",turns:5,nodes:{
+start:{npc:"¡Buenos días! ¿Qué te pongo hoy?",en:"Good morning! What can I get you today?",opts:[
+{text:"Buenos días. ¿Me pones un café con leche, por favor?",en:"Good morning. Could I get a coffee with milk, please?",tag:"Polite",next:"t2_coffee"},
+{text:"Hola, un café solo y rápido, por favor.",en:"Hi, a black coffee, quick please.",tag:"Casual",next:"t2_black"},
+{text:"Hola, ¿tienes chocolate con churros?",en:"Hi, do you have hot chocolate with churros?",tag:"Curious",next:"t2_churros"}]},
+t2_coffee:{npc:"¡Por supuesto! ¿Lo quieres caliente o con hielo?",en:"Of course! Would you like it hot or over ice?",opts:[
+{text:"Caliente, en taza grande, por favor.",en:"Hot, in a large cup, please.",tag:"Classic",next:"t3_pastry"},
+{text:"Con hielo, hace mucho calor hoy.",en:"Over ice, it’s really hot today.",tag:"Chatty",next:"t3_pastry"}]},
+t2_black:{npc:"¡Marchando! ¿Lo tomas aquí en la barra o en la terraza?",en:"Coming right up! Having it at the bar or on the terrace?",opts:[
+{text:"Aquí en la barra está perfecto, gracias.",en:"Here at the bar is perfect, thanks.",tag:"Casual",next:"t3_pastry"},
+{text:"En la terraza, por favor, si hay mesa.",en:"On the terrace, please, if there’s a table.",tag:"Polite",next:"t3_pastry"},
+{text:"Para llevar, tengo un poco de prisa.",en:"To go, I’m in a bit of a hurry.",tag:"Direct",next:"t3_rush"}]},
+t2_churros:{npc:"¡Claro que sí! Son recién hechos. ¿Cuántos quieres?",en:"Of course! They’re freshly made. How many would you like?",opts:[
+{text:"Una ración pequeña, por favor.",en:"A small portion, please.",tag:"Polite",next:"t3_drink"},
+{text:"Ponme dos raciones, ¡tengo mucha hambre!",en:"Give me two portions, I’m super hungry!",tag:"Enthusiastic",next:"t3_drink"}]},
+t3_pastry:{npc:"¿Te apetece una tostada con tomate o un cruasán?",en:"Fancy toast with tomato or a croissant?",opts:[
+{text:"Una tostada con tomate, ¡qué rico!",en:"Toast with tomato, how delicious!",tag:"Local",next:"t4_serve"},
+{text:"Un cruasán, por favor.",en:"A croissant, please.",tag:"Polite",next:"t4_serve"},
+{text:"Nada más, solo el café. Gracias.",en:"Nothing else, just the coffee. Thanks.",tag:"Simple",next:"t4_serve"}]},
+t3_rush:{npc:"Sin problema, te lo preparo para llevar. ¿Quieres algo de comer?",en:"No problem, I’ll make it to go. Want anything to eat?",opts:[
+{text:"Sí, un cruasán en una bolsa, por favor.",en:"Yes, a croissant in a bag, please.",tag:"Polite",next:"t4_serve"},
+{text:"No, muchas gracias, solo el café.",en:"No, thank you, just the coffee.",tag:"Direct",next:"t4_serve"}]},
+t3_drink:{npc:"¿Y para beber? ¿Un zumo de naranja natural o agua?",en:"And to drink? Fresh orange juice or water?",opts:[
+{text:"Un zumo de naranja natural, por favor.",en:"A fresh orange juice, please.",tag:"Polite",next:"t4_serve"},
+{text:"Solo un vaso de agua está bien.",en:"Just a glass of water is fine.",tag:"Casual",next:"t4_serve"}]},
+t4_serve:{npc:"Aquí tienes. ¿Necesitas azúcar, servilletas o algo más?",en:"Here you go. Do you need sugar, napkins, or anything else?",opts:[
+{text:"Todo está perfecto, muchas gracias.",en:"Everything is perfect, thank you.",tag:"Polite",next:"t5_bill"},
+{text:"¿Me traes la cuenta cuando puedas, por favor?",en:"Could you bring me the bill when you can, please?",tag:"Polite",next:"t5_bill"},
+{text:"Un poco de azúcar, gracias. ¿Cuánto es?",en:"A little sugar, thanks. How much is it?",tag:"Casual",next:"t5_bill"}]},
+t5_bill:{npc:"Son cuatro euros con cincuenta. ¿Pagas con tarjeta o en efectivo?",en:"That’s four euros fifty. Paying by card or cash?",opts:[
+{text:"Con tarjeta, por favor. ¡Estaba todo buenísimo!",en:"By card, please. Everything was delicious!",tag:"Warm",next:"end_warm"},
+{text:"En efectivo, aquí tienes cinco euros.",en:"In cash, here’s five euros.",tag:"Classic",next:"end_cash"},
+{text:"Con tarjeta, gracias. ¡Hasta luego!",en:"By card, thanks. See you later!",tag:"Casual",next:"end_fast"}]},
+end_warm:{end:true,npc:"¡Muchas gracias a ti! ¡Que tengas un día estupendo!",en:"Thank you very much! Have a wonderful day!"},
+end_cash:{end:true,npc:"Aquí tienes el cambio. ¡Gracias y hasta pronto!",en:"Here is your change. Thanks and see you soon!"},
+end_fast:{end:true,npc:"¡Perfecto! ¡Hasta la próxima!",en:"Perfect! Until next time!"}}},
+{id:"es_hotel",title:"🏨 Checking into a Madrid Hotel",desc:"Confirm your booking, breakfast & room key",role:"Receptionist",turns:4,nodes:{
+start:{npc:"¡Buenas tardes! Bienvenido al Hotel Sol. ¿En qué puedo ayudarle?",en:"Good afternoon! Welcome to Hotel Sol. How can I help you?",opts:[
+{text:"Buenas tardes. Tengo una reserva a nombre de Alex.",en:"Good afternoon. I have a reservation under Alex.",tag:"Polite",next:"t2_id"},
+{text:"Hola, vengo a hacer el check-in, por favor.",en:"Hi, I’m here to check in, please.",tag:"Casual",next:"t2_id"},
+{text:"Hola, ¿puedo dejar mi maleta un momento?",en:"Hi, can I leave my suitcase for a moment?",tag:"Early",next:"t2_bag"}]},
+t2_id:{npc:"Perfecto, aquí está su reserva para tres noches. ¿Me deja su pasaporte?",en:"Perfect, here is your reservation for three nights. May I see your passport?",opts:[
+{text:"Claro, aquí tiene mi pasaporte.",en:"Sure, here is my passport.",tag:"Polite",next:"t3_room"},
+{text:"Sí, un segundo. ¿La habitación es tranquila?",en:"Yes, one second. Is the room quiet?",tag:"Curious",next:"t3_quiet"}]},
+t2_bag:{npc:"¡Claro! Su habitación ya está lista si quiere subir. ¿Me enseña su pasaporte?",en:"Of course! Your room is actually ready if you want to go up. Passport please?",opts:[
+{text:"¡Qué bien! Aquí tiene mi pasaporte.",en:"How great! Here is my passport.",tag:"Warm",next:"t3_room"},
+{text:"Genial, gracias. Aquí está.",en:"Great, thanks. Here it is.",tag:"Casual",next:"t3_room"}]},
+t3_room:{npc:"Gracias. El desayuno es de siete a diez. ¿Lo quiere incluido?",en:"Thank you. Breakfast is from seven to ten. Would you like it included?",opts:[
+{text:"Sí, por favor, me encanta desayunar aquí.",en:"Yes, please, I love having breakfast here.",tag:"Warm",next:"t4_keys"},
+{text:"No, gracias, prefiero desayunar fuera.",en:"No, thank you, I prefer to eat out.",tag:"Polite",next:"t4_keys"}]},
+t3_quiet:{npc:"Sí, da al patio interior, es muy tranquila. ¿Quiere desayuno incluido?",en:"Yes, it faces the inner courtyard, very quiet. Want breakfast included?",opts:[
+{text:"Perfecto, y sí al desayuno, por favor.",en:"Perfect, and yes to breakfast, please.",tag:"Polite",next:"t4_keys"},
+{text:"Genial. Sin desayuno, muchas gracias.",en:"Great. Without breakfast, thank you.",tag:"Direct",next:"t4_keys"}]},
+t4_keys:{npc:"Aquí tiene su llave, habitación 304. El ascensor está a la derecha. ¿Algo más?",en:"Here is your key, room 304. The elevator is on the right. Anything else?",opts:[
+{text:"¿Cuál es la contraseña del wifi, por favor?",en:"What is the Wi-Fi password, please?",tag:"Helpful",next:"end_wifi"},
+{text:"Todo claro, muchas gracias. ¡Buenas tardes!",en:"All clear, thank you very much. Good afternoon!",tag:"Polite",next:"end_bye"}]},
+end_wifi:{end:true,npc:"Está escrita en la tarjeta de su llave. ¡Disfrute de su estancia!",en:"It’s written on your key card. Enjoy your stay!"},
+end_bye:{end:true,npc:"¡Gracias a usted! Que disfrute mucho de Madrid.",en:"Thank you! Enjoy Madrid very much."}}},
+{id:"es_train",title:"🚆 Buying a Train Ticket",desc:"Pick destination, return option & seat",role:"Clerk",turns:4,nodes:{
+start:{npc:"¡Hola! ¿Adónde viaja hoy?",en:"Hello! Where are you travelling today?",opts:[
+{text:"Hola, quiero un billete para Sevilla, por favor.",en:"Hi, I want a ticket to Seville, please.",tag:"Polite",next:"t2_type"},
+{text:"¿A qué hora sale el próximo tren a Sevilla?",en:"What time does the next train to Seville leave?",tag:"Question",next:"t2_time"}]},
+t2_type:{npc:"El próximo sale a las cuatro y cuarto. ¿Solo ida o ida y vuelta?",en:"The next one leaves at 4:15. One-way or round-trip?",opts:[
+{text:"Solo ida, por favor.",en:"One-way, please.",tag:"Direct",next:"t3_seat"},
+{text:"Ida y vuelta para el domingo.",en:"Round-trip for Sunday.",tag:"Planned",next:"t3_seat"}]},
+t2_time:{npc:"Sale en veinte minutos, a las cuatro y cuarto. ¿Solo ida o ida y vuelta?",en:"It leaves in twenty minutes, at 4:15. One-way or round-trip?",opts:[
+{text:"Solo ida, gracias.",en:"One-way, thanks.",tag:"Casual",next:"t3_seat"},
+{text:"Ida y vuelta, por favor.",en:"Round-trip, please.",tag:"Polite",next:"t3_seat"}]},
+t3_seat:{npc:"¿Prefiere asiento de ventanilla o de pasillo?",en:"Do you prefer a window or aisle seat?",opts:[
+{text:"Ventanilla, por favor, para ver el paisaje.",en:"Window, please, to see the scenery.",tag:"Warm",next:"t4_pay"},
+{text:"Pasillo está bien, gracias.",en:"Aisle is fine, thanks.",tag:"Casual",next:"t4_pay"}]},
+t4_pay:{npc:"Son treinta y cinco euros. Sale del andén cuatro.",en:"That’s thirty-five euros. It leaves from platform four.",opts:[
+{text:"Aquí tiene la tarjeta. ¡Muchas gracias!",en:"Here’s my card. Thank you very much!",tag:"Polite",next:"end_ok"},
+{text:"Pago en efectivo. ¡Buen día!",en:"I’ll pay in cash. Have a good day!",tag:"Friendly",next:"end_ok"}]},
+end_ok:{end:true,npc:"Aquí tiene su billete. ¡Buen viaje!",en:"Here is your ticket. Have a great trip!"}}}
+],
+fr:[
+{id:"fr_hotel",title:"🏨 Checking into a Paris Hotel",desc:"Confirm reservation, room view & breakfast",role:"Receptionist",turns:5,nodes:{
+start:{npc:"Bonjour ! Bienvenue à l’Hôtel Lumière. Vous avez une réservation ?",en:"Hello! Welcome to Hotel Lumière. Do you have a reservation?",opts:[
+{text:"Bonjour, oui, j’ai une réservation au nom d’Alex.",en:"Hello, yes, I have a reservation under Alex.",tag:"Polite",next:"t2_id"},
+{text:"Bonjour ! Je viens pour mon check-in.",en:"Hello! I’m here for my check-in.",tag:"Casual",next:"t2_id"},
+{text:"Bonjour, avez-vous une chambre calme disponible ?",en:"Hello, do you have a quiet room available?",tag:"Request",next:"t2_quiet"}]},
+t2_id:{npc:"Très bien, pour trois nuits. Votre passeport, s’il vous plaît ?",en:"Very well, for three nights. Your passport, please?",opts:[
+{text:"Bien sûr, le voici.",en:"Of course, here it is.",tag:"Polite",next:"t3_view"},
+{text:"Oui, tenez. La chambre donne sur la rue ?",en:"Yes, here you go. Does the room face the street?",tag:"Curious",next:"t3_courtyard"}]},
+t2_quiet:{npc:"Oui, nous avons une chambre sur cour, très calme. Votre passeport ?",en:"Yes, we have a room facing the courtyard, very quiet. Your passport?",opts:[
+{text:"Parfait, merci ! Voici mon passeport.",en:"Perfect, thanks! Here is my passport.",tag:"Warm",next:"t3_floor"},
+{text:"Super, merci beaucoup.",en:"Great, thank you very much.",tag:"Casual",next:"t3_floor"}]},
+t3_view:{npc:"Merci. Préférez-vous une chambre avec balcon ou côté cour ?",en:"Thank you. Do you prefer a room with a balcony or courtyard side?",opts:[
+{text:"Avec balcon, s’il vous plaît !",en:"With a balcony, please!",tag:"Enthusiastic",next:"t3_bfast"},
+{text:"Côté cour, pour bien dormir.",en:"Courtyard side, to sleep well.",tag:"Practical",next:"t3_bfast"}]},
+t3_courtyard:{npc:"Non, elle donne sur le jardin. C’est très calme !",en:"No, it overlooks the garden. It’s very quiet!",opts:[
+{text:"C’est parfait, merci beaucoup.",en:"That’s perfect, thank you very much.",tag:"Polite",next:"t3_bfast"},
+{text:"Génial, j’adore les jardins.",en:"Awesome, I love gardens.",tag:"Warm",next:"t3_bfast"}]},
+t3_floor:{npc:"Préférez-vous le deuxième ou le quatrième étage ?",en:"Do you prefer the second or fourth floor?",opts:[
+{text:"Le quatrième étage, s’il vous plaît.",en:"The fourth floor, please.",tag:"Polite",next:"t3_bfast"},
+{text:"Peu importe, comme vous voulez.",en:"Either is fine, whichever you prefer.",tag:"Easygoing",next:"t3_bfast"}]},
+t3_bfast:{npc:"Souhaitez-vous prendre le petit-déjeuner demain matin ?",en:"Would you like to have breakfast tomorrow morning?",opts:[
+{text:"Oui, avec plaisir ! Il est à quelle heure ?",en:"Yes, gladly! What time is it?",tag:"Polite",next:"t4_keys"},
+{text:"Non merci, je vais aller à la boulangerie.",en:"No thanks, I’m going to go to the bakery.",tag:"Local",next:"t4_keys"}]},
+t4_keys:{npc:"Le petit-déjeuner est de sept heures à dix heures. Voici la clé, chambre 204.",en:"Breakfast is from 7 to 10. Here is the key, room 204.",opts:[
+{text:"Merci ! Quel est le code Wi-Fi, s’il vous plaît ?",en:"Thanks! What is the Wi-Fi password, please?",tag:"Helpful",next:"end_wifi"},
+{text:"Merci infiniment, bonne fin de journée !",en:"Thank you so much, have a great rest of the day!",tag:"Polite",next:"end_bye"}]},
+end_wifi:{end:true,npc:"Le code est écrit sur votre pochette. Bon séjour à Paris !",en:"The code is written on your key sleeve. Enjoy your stay in Paris!"},
+end_bye:{end:true,npc:"Je vous en prie ! Bon séjour chez nous.",en:"You’re welcome! Enjoy your stay with us."}}},
+{id:"fr_cafe",title:"☕ Ordering at a Paris Café",desc:"Choose your drink, terrace seat & pay the bill",role:"Waiter",turns:5,nodes:{
+start:{npc:"Bonjour ! Vous prenez quelque chose ?",en:"Hello! Are you having something?",opts:[
+{text:"Bonjour, je vais prendre un espresso, s’il vous plaît.",en:"Hello, I’ll have an espresso, please.",tag:"Polite",next:"t2_where"},
+{text:"Un café crème et un croissant, merci !",en:"A coffee with cream and a croissant, thanks!",tag:"Classic",next:"t2_where"},
+{text:"Bonjour, vous avez du thé à la menthe ?",en:"Hello, do you have mint tea?",tag:"Curious",next:"t2_tea"}]},
+t2_where:{npc:"Très bien ! Vous vous installez en terrasse ou à l’intérieur ?",en:"Very well! Will you sit on the terrace or inside?",opts:[
+{text:"En terrasse, s’il vous plaît, il fait beau.",en:"On the terrace, please, the weather is nice.",tag:"Warm",next:"t3_water"},
+{text:"À l’intérieur, près de la fenêtre.",en:"Inside, near the window.",tag:"Polite",next:"t3_water"}]},
+t2_tea:{npc:"Oui, tout à fait ! En terrasse ou à l’intérieur ?",en:"Yes, certainly! On the terrace or inside?",opts:[
+{text:"En terrasse, merci beaucoup.",en:"On the terrace, thank you very much.",tag:"Polite",next:"t3_water"},
+{text:"À l’intérieur, s’il vous plaît.",en:"Inside, please.",tag:"Casual",next:"t3_water"}]},
+t3_water:{npc:"Et voilà votre commande. Voulez-vous une carafe d’eau avec ça ?",en:"Here is your order. Would you like a carafe of water with that?",opts:[
+{text:"Oui, une carafe d’eau, s’il vous plaît.",en:"Yes, a carafe of water, please.",tag:"Local",next:"t4_check"},
+{text:"Non merci, ça ira très bien.",en:"No thanks, I’m all good.",tag:"Casual",next:"t4_check"}]},
+t4_check:{npc:"Tout se passe bien ? Vous désirez autre chose ?",en:"Is everything going well? Would you like anything else?",opts:[
+{text:"C’est délicieux ! L’addition, s’il vous plaît.",en:"It’s delicious! The bill, please.",tag:"Polite",next:"t5_pay"},
+{text:"Je vais prendre l’addition quand vous pouvez.",en:"I’ll take the bill when you can.",tag:"Polite",next:"t5_pay"}]},
+t5_pay:{npc:"Ça fait quatre euros vingt. Vous réglez par carte ou en espèces ?",en:"That comes to four euros twenty. Paying by card or cash?",opts:[
+{text:"Par carte, merci. Bonne journée !",en:"By card, thanks. Have a good day!",tag:"Polite",next:"end_ok"},
+{text:"En espèces, gardez la monnaie !",en:"In cash, keep the change!",tag:"Generous",next:"end_tip"}]},
+end_ok:{end:true,npc:"Merci à vous ! Excellente journée !",en:"Thank you! Have an excellent day!"},
+end_tip:{end:true,npc:"Oh, merci beaucoup ! À très bientôt !",en:"Oh, thank you very much! See you very soon!"}}},
+{id:"fr_bakery",title:"🥖 At a Paris Bakery",desc:"Order a baguette, pastries & pay contactless",role:"Baker",turns:4,nodes:{
+start:{npc:"Bonjour ! Qu’est-ce qui vous ferait plaisir aujourd’hui ?",en:"Hello! What can I get for you today?",opts:[
+{text:"Bonjour, une baguette tradition, s’il vous plaît.",en:"Hello, a traditional baguette, please.",tag:"Classic",next:"t2_bake"},
+{text:"Bonjour ! Deux pains au chocolat, merci.",en:"Hello! Two chocolate croissants, thanks.",tag:"Sweet",next:"t2_more"}]},
+t2_bake:{npc:"Vous la voulez bien cuite ou pas trop cuite ?",en:"Do you want it well-baked or lightly baked?",opts:[
+{text:"Pas trop cuite, s’il vous plaît.",en:"Not too well-done, please.",tag:"Local",next:"t3_more"},
+{text:"Bien cuite, j’adore quand ça croustille !",en:"Well-baked, I love when it’s crispy!",tag:"Warm",next:"t3_more"}]},
+t2_more:{npc:"Et voilà deux pains au chocolat tout chauds ! Autre chose ?",en:"Here are two warm pains au chocolat! Anything else?",opts:[
+{text:"Une tartelette aux fraises aussi, s’il vous plaît.",en:"A strawberry tartlet too, please.",tag:"Sweet",next:"t3_bag"},
+{text:"Non, ce sera tout, merci !",en:"No, that will be all, thanks!",tag:"Polite",next:"t3_bag"}]},
+t3_more:{npc:"Très bon choix ! Et avec ceci ?",en:"Very good choice! Anything else with this?",opts:[
+{text:"Un croissant au beurre, s’il vous plaît.",en:"A butter croissant, please.",tag:"Classic",next:"t4_pay"},
+{text:"Ce sera tout pour aujourd’hui, merci.",en:"That will be all for today, thanks.",tag:"Polite",next:"t4_pay"}]},
+t3_bag:{npc:"Vous voulez un petit sac pour tout porter ?",en:"Do you want a small bag to carry everything?",opts:[
+{text:"Oui, merci beaucoup, c’est gentil.",en:"Yes, thank you very much, that’s kind.",tag:"Polite",next:"t4_pay"},
+{text:"Non merci, j’ai mon sac.",en:"No thanks, I have my bag.",tag:"Eco",next:"t4_pay"}]},
+t4_pay:{npc:"Ça fait trois euros cinquante. Vous payez sans contact ?",en:"That’s three euros fifty. Paying contactless?",opts:[
+{text:"Oui, par carte sans contact. Merci, au revoir !",en:"Yes, by contactless card. Thanks, goodbye!",tag:"Polite",next:"end_ok"},
+{text:"Voici la monnaie exacte. Bonne journée !",en:"Here’s the exact change. Have a nice day!",tag:"Friendly",next:"end_ok"}]},
+end_ok:{end:true,npc:"Merci beaucoup ! Bonne dégustation et à bientôt !",en:"Thank you very much! Enjoy and see you soon!"}}}
+]};
+let curScn,nodeId="start",scnTurn=0,scnLog=[];
+function scnLobby(){
+const lang=currentLang,list=SCENARIOS[lang];
+scnBox.replaceChildren(
+mk("div",lang==="es"?"SPANISH SCENARIOS":"FRENCH SCENARIOS","card-label"),
+mk("div","Pick a branching conversation (4–5 turns).","flashcard-hint"),
+...list.map(s=>{const ok=scnDone[lang].includes(s.id),b=mk("button","","unit "+(ok?"ghost-button":"chrome-button")+" scn-choice",()=>startScn(s.id));
+b.append(mk("span",(ok?"✓ Completed · ":"💬 ")+s.turns+" turns","scn-tag"),mk("span",s.title,"scn-main"),mk("span",s.desc,"scn-sub"));return b}))}
+function startScn(id){curScn=SCENARIOS[currentLang].find(s=>s.id===id);nodeId="start";scnTurn=0;scnLog=[];renderScn(true)}
+function renderScn(speak){
+const node=curScn.nodes[nodeId],bar=mk("progress","","");bar.max=curScn.turns;bar.value=node.end?curScn.turns:scnTurn;
+const head=mk("div",curScn.title+" · "+(node.end?"Complete!":"Turn "+(scnTurn+1)+" of "+curScn.turns),"card-label");
+const logEl=mk("div","","scn-log");
+scnLog.forEach(item=>{const b=mk("div","","glass-transcript"+(item.who==="me"?" scn-me":""),()=>say(item.text));
+const top=mk("div","","transcript-top");top.append(mk("span",item.label,""),mk("span","🔊",""));
+b.append(top,mk("div",item.text,"phrase-main"),mk("div",item.en,"phrase-sub"));logEl.append(b)});
+const card=mk("div","","glass-transcript"),top=mk("div","","transcript-top"),btns=mk("span","","");
+btns.append(mk("button","🔊 Listen","scn-audio",()=>say(node.npc))," ",mk("button","🐢 Slow","scn-audio",()=>say(node.npc,.55)));
+top.append(mk("span",curScn.role.toUpperCase(),""),btns);
+card.append(top,mk("div",node.npc,"phrase-main"),mk("div",node.en,"phrase-sub"));
+if(speak)say(node.npc);
+if(node.end){
+if(!scnDone[currentLang].includes(curScn.id)){scnDone[currentLang].push(curScn.id);keep("lbscn",scnDone)}
+mark();
+scnBox.replaceChildren(bar,head,...(scnLog.length?[logEl]:[]),card,mk("div","🎉 Scenario complete!","flashcard-word"),mk("div","Try another branch to explore different replies.","flashcard-hint"),mk("button","🔁 Replay scenario","unit chrome-button",()=>startScn(curScn.id)),mk("button","All scenarios","unit ghost-button",scnLobby));
+}else{
+const opts=node.opts.map(o=>{const b=mk("button","","unit ghost-button scn-choice",()=>{
+scnLog.push({who:"npc",label:curScn.role,text:node.npc,en:node.en},{who:"me",label:"You · "+o.tag,text:o.text,en:o.en});
+nodeId=o.next;scnTurn++;renderScn(true)});
+b.append(mk("span",o.tag,"scn-tag"),mk("span",o.text,"scn-main"),mk("span",o.en,"scn-sub"));return b});
+scnBox.replaceChildren(bar,head,...(scnLog.length?[logEl]:[]),card,mk("div","CHOOSE YOUR REPLY","card-label"),...opts,mk("button","Quit","unit ghost-button",scnLobby));
+}
+if(scnLog.length)logEl.scrollTop=logEl.scrollHeight}
+
 let me={t:4,a:.7},botTimer,match=0;
 try{me={...me,...JSON.parse(localStorage.getItem("lbduel"))}}catch(e){}
-const GOAL=7;
+const GOAL=7;var level="Rival";
 function lobby(text){clearTimeout(botTimer);match++;
-arena.replaceChildren(mk("div",text||"First to 7 correct answers wins. The bot plays slightly above your level.","flashcard-hint"),mk("button","⚔️ Start duel","chrome-button",duel))}
+arena.replaceChildren(mk("div",text||"First to 7 correct answers wins. The bot plays slightly above your level.","flashcard-hint"),...["Chill","Rival","Pro"].map(n=>mk("button",n,n===level?"chrome-button":"ghost-button",()=>{level=n;lobby(text)})),mk("button","⚔️ Start duel","unit chrome-button",duel))}
 function duel(){clearTimeout(botTimer);
 const id=++match,lang=currentLang,words=DATA[lang].slice(0,done[lang]+1).join("|").split("|").map(x=>x.split("="));
-const pace=Math.max(1.5,me.t*.9),skill=Math.min(.95,Math.max(.5,me.a+.08));
+const [slow,adj]={Chill:[1.4,-.2],Rival:[1,0],Pro:[.8,.1]}[level];
+const pace=Math.max(1.5,me.t*.9)*slow,skill=Math.min(.95,Math.max(.4,me.a+.08+adj));
 let mine=0,bot=0,tries=0,right=0,spent=0,shown=0,over=false;
 const you=mk("progress","",""),him=mk("progress","",""),a=mk("div","You: 0","card-label"),b=mk("div","🤖 Bot: 0","card-label"),box=mk("div","","");
 you.max=him.max=GOAL;you.value=him.value=0;
 arena.replaceChildren(a,you,b,him,box,mk("button","Quit","unit ghost-button",()=>lobby()));
 function end(won){over=true;clearTimeout(botTimer);
-if(tries){me.t=me.t*.6+Math.min(12,spent/tries)*.4;me.a=me.a*.6+right/tries*.4;try{localStorage.setItem("lbduel",JSON.stringify(me))}catch(e){}}
+if(tries){mark();me.t=me.t*.6+Math.min(12,spent/tries)*.4;me.a=me.a*.6+right/tries*.4;try{localStorage.setItem("lbduel",JSON.stringify(me))}catch(e){}}
 if(won){wins[lang]++;try{localStorage.setItem("lbwins",JSON.stringify(wins))}catch(e){}score()}
 lobby(won?"🏆 You won! "+mine+" to "+bot+". The bot will be a bit tougher.":"🤖 Bot won, "+bot+" to "+mine+". Try again!")}
 function botTurn(){botTimer=setTimeout(()=>{if(id!==match||over)return;
@@ -181,8 +415,52 @@ ask();botTurn()}
 for(let i=0;i<24;i++){const b=document.createElement("div");b.className="bar";b.style.animationDelay=i*.08+"s";wave.appendChild(b)}
 let wins={es:0,fr:0};
 try{wins={...wins,...JSON.parse(localStorage.getItem("lbwins"))}}catch(e){}
-function score(){board.replaceChildren(mk("div","SCORE","card-label"),...[["es","Spanish"],["fr","French"]].map(([c,n])=>{const row=mk("div","","");row.append(mk("span",n,""),mk("b",done[c]*10+wins[c]*20+" pts",""));return row}))}
-path();lobby();score();
+function score(){const best=Math.max(points("es"),points("fr")),T=[[0,"BRONZE"],[50,"SILVER"],[120,"GOLD"],[200,"CHROME"]],r=T.filter(t=>best>=t[0]).length;
+tier.textContent=T[r-1][1];document.getElementById("next").textContent=r<4?(T[r][0]-best)+" pts to "+T[r][1]:"Top tier!";board.replaceChildren(mk("div","SCORE","card-label"),...[["es","Spanish"],["fr","French"]].map(([c,n])=>{const row=mk("div","","");row.append(mk("span",n,""),mk("b",points(c)+" pts",""));return row}),mk("div","🔥 Daily streak: "+(streak.last===day(0)||streak.last===day(1)?streak.n:0),""))}
+function keep(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{return{...d,...JSON.parse(localStorage.getItem(k))}}catch(e){return d}}
+var missed=load("lbmiss",{es:[],fr:[]}),streak=load("lbstreak",{last:"",n:0}),scnDone=load("lbscn",{es:[],fr:[]});
+function day(back){const d=new Date();d.setDate(d.getDate()-back);return d.toDateString()}
+function mark(){if(streak.last!==day(0)){streak={last:day(0),n:streak.last===day(1)?streak.n+1:1};keep("lbstreak",streak)}score()}
+function review(){const l=currentLang,all=DATA[l].join("|").split("|").map(x=>x.split("="));unit=-1;
+queue=mix(missed[l]).map((x,i)=>[i%2?"word":"meaning",x,all]);step=0;lesson()}
+const points=c=>done[c]*10+wins[c]*20+(scnDone[c]?.length||0)*15;
+const SENT={es:["Sí, gracias=Yes, thank you","Tengo dos manzanas=I have two apples","Yo soy Ana=I am Ana","La familia está bien=The family is fine","Quiero el pan=I want the bread","El pan es blanco=The bread is white","Hoy es lunes=Today is Monday","Estudio y trabajo=I study and I work","Quiero un billete=I want a ticket"],
+fr:["Bonjour et merci=Hello and thank you","J’ai deux pommes=I have two apples","Je suis Ana=I am Ana","La famille va bien=The family is fine","Je veux le pain=I want the bread","Le pain est blanc=The bread is white","Aujourd’hui c’est lundi=Today is Monday","J’étudie et je travaille=I study and I work","Je veux un billet=I want a ticket"]};
+const TIPS={es:["“Hola” has a silent h.","Spanish numbers are said as they’re spelled.","Spanish often drops “yo”: “soy” already means I am.","Use “la” for mother and sister, “el” for father and brother.","“Agua” is feminine but takes “el”.","Colours usually come after the noun.","Days are written in lowercase.","“Me despierto” literally means I wake myself.","“¿Dónde está…?” asks where something is."],
+fr:["In “Bonjour”, the final r is soft, in the throat.","Final consonants are often silent, as in “deux”.","French keeps “je”, “tu” and friends in the sentence.","Use “la” for mother and sister, “le” for father and brother.","Before a vowel, “le” and “la” become “l’”.","Colours usually come after the noun.","Days are written in lowercase.","“Je me réveille” literally means I wake myself.","“Où est…?” asks where something is."]};
+if(window.speechSynthesis){const speak=speechSynthesis.speak.bind(speechSynthesis);
+speechSynthesis.speak=u=>{const v=speechSynthesis.getVoices().find(v=>v.lang.replace("_","-")===u.lang);if(v)u.voice=v;window.duck&&duck(.2);u.onend=u.onerror=()=>window.duck&&duck(1);speak(u)}}
+const KEYS=["lbpath","lbwins","lbduel","lbmiss","lbstreak","lbscn","lbclass"];
+board.after(mk("button","💾 Copy save code","unit ghost-button",()=>prompt("Copy this code and keep it safe:",btoa(encodeURIComponent(JSON.stringify(Object.fromEntries(KEYS.map(k=>[k,localStorage.getItem(k)]))))))),mk("button","📥 Restore from code","unit ghost-button",()=>{const c=prompt("Paste your save code:");if(!c)return;try{const d=JSON.parse(decodeURIComponent(atob(c.trim())));KEYS.forEach(k=>d[k]&&localStorage.setItem(k,d[k]));location.reload()}catch(e){alert("That code didn’t work.")}}));
+const CLASS={es:[
+["Alphabet and sounds","Spanish vowels always sound the same: a (ah), e (eh), i (ee), o (oh), u (oo). H is silent, ñ sounds like “ny” and j sounds like a strong h.","casa=house|hola=hello|niño=child|jugo=juice",[["Which letter is silent?","h","j","ñ"],["How does “i” sound?","ee","eye","ih"],["“ñ” sounds like…","ny","nn","h"]]],
+["Greetings","Use “Buenos días” in the morning, “Buenas tardes” in the afternoon and “Buenas noches” at night. To give your name, say “Me llamo…”.","Buenos días=Good morning|¿Cómo estás?=How are you?|Me llamo Ana=My name is Ana|Mucho gusto=Nice to meet you",[["Good afternoon is…","Buenas tardes","Buenos días","Buenas noches"],["“Me llamo” means…","My name is","I am fine","I call you"],["Ask a friend how they are.","¿Cómo estás?","Mucho gusto","Me llamo"]]],
+["Pronouns","yo = I, tú = you (friendly), usted = you (polite), él = he, ella = she, nosotros = we, ellos = they.","yo=I|tú=you|ella=she|nosotros=we",[["“She” is…","ella","él","yo"],["Polite “you” is…","usted","tú","ellos"],["“nosotros” means…","we","they","you"]]],
+["The verb ser (to be)","Use ser for who or what something is: yo soy, tú eres, él/ella es, nosotros somos, ellos son.","Yo soy estudiante=I am a student|Tú eres amable=You are kind|Ella es doctora=She is a doctor|Somos amigos=We are friends",[["Yo ___ Ana.","soy","eres","es"],["Ella ___ doctora.","es","soy","son"],["Nosotros ___ amigos.","somos","son","eres"]]],
+["Gender and articles","Nouns are masculine or feminine. “The” is el or la, and “a” is un or una. Words ending in -o are usually masculine and -a usually feminine.","el libro=the book|la casa=the house|un gato=a cat|una mesa=a table",[["___ casa","la","el","un"],["___ libro","el","la","una"],["“a table” is…","una mesa","un mesa","la mesa"]]],
+["The verb tener (to have)","yo tengo, tú tienes, él/ella tiene, nosotros tenemos, ellos tienen. Spanish also uses it for age.","Tengo un perro=I have a dog|Tienes razón=You are right|Tiene veinte años=She is twenty|Tenemos hambre=We are hungry",[["Yo ___ un gato.","tengo","tiene","tienes"],["How do you say “I am 20”?","Tengo veinte años","Soy veinte años","Estoy veinte años"],["Tú ___ un libro.","tienes","tengo","tienen"]]],
+["Regular verbs","For -ar verbs like hablar (to speak), remove -ar and add: -o, -as, -a, -amos, -an.","Hablo español=I speak Spanish|Hablas inglés=You speak English|Ella canta=She sings|Estudiamos=We study",[["Yo ___ (hablar)","hablo","habla","hablas"],["Ella ___ (cantar)","canta","canto","cantan"],["Nosotros ___ (estudiar)","estudiamos","estudian","estudias"]]],
+["Questions and “no”","Questions start with ¿. Key words: qué (what), dónde (where), cuándo (when). Put “no” before the verb to make it negative.","¿Qué es esto?=What is this?|¿Dónde vives?=Where do you live?|No hablo francés=I don’t speak French|No tengo tiempo=I don’t have time",[["“Where” is…","dónde","qué","cuándo"],["Say “I don’t speak”.","No hablo","Hablo no","No habla"],["“qué” means…","what","when","who"]]]],
+fr:[
+["Alphabet and sounds","Final consonants are often silent. “ou” sounds like oo, “oi” like wa and “ch” like sh. H is not pronounced.","salut=hi|rouge=red|moi=me|chat=cat",[["“oi” sounds like…","wa","oy","oo"],["“ch” sounds like…","sh","k","tch"],["In “salut”, the t is…","silent","loud","like d"]]],
+["Greetings","Use “Bonjour” by day and “Bonsoir” in the evening. To give your name, say “Je m’appelle…”.","Bonjour=Hello|Comment ça va ?=How are you?|Je m’appelle Ana=My name is Ana|Enchanté=Nice to meet you",[["Good evening is…","Bonsoir","Bonjour","Salut"],["“Je m’appelle” means…","My name is","I am fine","I call you"],["Ask how someone is.","Comment ça va ?","Enchanté","Au revoir"]]],
+["Pronouns","je = I, tu = you (friendly), vous = you (polite or plural), il = he, elle = she, nous = we, ils = they.","je=I|tu=you|elle=she|nous=we",[["“She” is…","elle","il","je"],["Polite “you” is…","vous","tu","ils"],["“nous” means…","we","they","you"]]],
+["The verb être (to be)","je suis, tu es, il/elle est, nous sommes, vous êtes, ils sont.","Je suis étudiant=I am a student|Tu es gentil=You are kind|Elle est médecin=She is a doctor|Nous sommes amis=We are friends",[["Je ___ Ana.","suis","es","est"],["Elle ___ médecin.","est","suis","sont"],["Nous ___ amis.","sommes","sont","êtes"]]],
+["Gender and articles","Nouns are masculine or feminine. “The” is le or la, and “a” is un or une. Learn each noun together with its article.","le livre=the book|la maison=the house|un chat=a cat|une table=a table",[["___ maison","la","le","un"],["___ livre","le","la","une"],["“a table” is…","une table","un table","la table"]]],
+["The verb avoir (to have)","j’ai, tu as, il/elle a, nous avons, vous avez, ils ont. French also uses it for age.","J’ai un chien=I have a dog|Tu as raison=You are right|Elle a vingt ans=She is twenty|Nous avons faim=We are hungry",[["J’___ un chat.","ai","as","a"],["How do you say “I am 20”?","J’ai vingt ans","Je suis vingt ans","Je vais vingt ans"],["Tu ___ un livre.","as","ai","ont"]]],
+["Regular verbs","For -er verbs like parler (to speak), remove -er and add: -e, -es, -e, -ons, -ez, -ent.","Je parle français=I speak French|Tu parles anglais=You speak English|Elle chante=She sings|Nous étudions=We study",[["Je ___ (parler)","parle","parles","parlons"],["Elle ___ (chanter)","chante","chantes","chantons"],["Nous ___ (parler)","parlons","parlez","parlent"]]],
+["Questions and “not”","Start a yes-or-no question with “Est-ce que”. Wrap “ne … pas” around the verb to make it negative.","Qu’est-ce que c’est ?=What is this?|Où habites-tu ?=Where do you live?|Je ne parle pas anglais=I don’t speak English|Est-ce que tu chantes ?=Do you sing?",[["“Where” is…","Où","Quoi","Quand"],["Say “I don’t speak”.","Je ne parle pas","Je parle ne pas","Je pas parle"],["A yes-or-no question starts with…","Est-ce que","Parce que","Alors"]]]]};
+let cls=load("lbclass",{es:0,fr:0});
+function classes(){const l=currentLang,n=cls[l];
+room.replaceChildren(mk("div",(l==="es"?"SPANISH":"FRENCH")+" • BEGINNER CLASS","card-label"),...CLASS[l].map((c,i)=>{const b=mk("button",(i<n?"✓ ":i>n?"🔒 ":"★ ")+(i+1)+". "+c[0],"unit "+(i===n?"chrome-button":"ghost-button"),()=>teach(i));b.disabled=i>n;return b}))}
+function teach(i){const [title,text,ex,qs]=CLASS[currentLang][i];
+room.replaceChildren(mk("div","CHAPTER "+(i+1),"card-label"),mk("div",title,"card-title"),mk("p",text,"flashcard-hint"),mk("div","Tap an example to hear it","card-label"),...ex.split("|").map(e=>{const [a,m]=e.split("=");return mk("button","🔊 "+a+" · "+m,"unit ghost-button",()=>say(a))}),mk("button","Practise this chapter","unit chrome-button",()=>check(i,0)),mk("button","All chapters","unit ghost-button",classes))}
+function check(i,q){const qs=CLASS[currentLang][i][3];
+if(q===qs.length){if(cls[currentLang]===i){cls[currentLang]++;keep("lbclass",cls)}mark();return room.replaceChildren(mk("div","🎉 Chapter complete!","flashcard-word"),mk("button","Continue","chrome-button",classes))}
+const [ask,right,...wrong]=qs[q],msg=mk("div","","flashcard-hint");
+room.replaceChildren(mk("div","QUESTION "+(q+1)+" OF "+qs.length,"card-label"),mk("div",ask,"card-title"),...mix([right,...wrong]).map(o=>mk("button",o,"unit ghost-button",()=>{if(o===right)check(i,q+1);else msg.textContent="❌ Not quite. Try again, or reread the lesson."})),msg,mk("button","📖 Reread lesson","unit ghost-button",()=>teach(i)))}
+classes();path();scnLobby();lobby();score();
 </script>
 <button id="music" class="chrome-button" style="position:fixed;right:16px;bottom:16px;z-index:60">🎷</button>
 <script>
@@ -195,6 +473,7 @@ function loop(){const c=chords[bar++%4],t=ac.currentTime+.05,beat=.7;
 [0,1.66,2.66].forEach(b=>c.slice(1).forEach(n=>note(n,t+b*beat,1.1,.025,"sine")));
 [0,7,12,c[0]%12===9?1:-1].forEach((d,i)=>note(c[0]+d,t+i*beat,.65,.09,"triangle"));
 [0,1,2,3].forEach(i=>{if(Math.random()<.45)note(c[1+(Math.random()*4|0)]+12,t+(i+.66)*beat,.5,.02,"triangle")})}
+window.duck=v=>{if(out)out.gain.value=v};
 function play(){if(!ac){ac=new AudioContext();out=ac.createGain();out.connect(ac.destination)}ac.resume();if(!timer){loop();timer=setInterval(()=>{if(ac.state==="running")loop()},2800)}}
 const btn=document.getElementById("music");btn.textContent="🎷";btn.style.opacity=.6;btn.setAttribute("aria-label","Music on or off");
 btn.onclick=()=>{if(timer&&!off){off=true;ac.suspend()}else{off=false;play()}btn.style.opacity=off?.6:1};
