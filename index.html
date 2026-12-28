@@ -93,6 +93,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem}
 .scn-main{display:block;font-size:.98rem;font-weight:600;color:#fff}
 .scn-sub{display:block;font-size:.82rem;color:var(--muted);margin-top:2px;font-weight:400}
 .chrome-button .scn-main,.chrome-button .scn-sub,.chrome-button .scn-tag{color:#1c1020}
+#vnote{position:fixed;left:12px;right:12px;top:12px;z-index:80;background:#fff;color:#1c1020;padding:12px;border-radius:14px;text-align:center}
 </style>
 </head>
 <body>
@@ -429,8 +430,15 @@ const SENT={es:["Sí, gracias=Yes, thank you","Tengo dos manzanas=I have two app
 fr:["Bonjour et merci=Hello and thank you","J’ai deux pommes=I have two apples","Je suis Ana=I am Ana","La famille va bien=The family is fine","Je veux le pain=I want the bread","Le pain est blanc=The bread is white","Aujourd’hui c’est lundi=Today is Monday","J’étudie et je travaille=I study and I work","Je veux un billet=I want a ticket"]};
 const TIPS={es:["“Hola” has a silent h.","Spanish numbers are said as they’re spelled.","Spanish often drops “yo”: “soy” already means I am.","Use “la” for mother and sister, “el” for father and brother.","“Agua” is feminine but takes “el”.","Colours usually come after the noun.","Days are written in lowercase.","“Me despierto” literally means I wake myself.","“¿Dónde está…?” asks where something is."],
 fr:["In “Bonjour”, the final r is soft, in the throat.","Final consonants are often silent, as in “deux”.","French keeps “je”, “tu” and friends in the sentence.","Use “la” for mother and sister, “le” for father and brother.","Before a vowel, “le” and “la” become “l’”.","Colours usually come after the noun.","Days are written in lowercase.","“Je me réveille” literally means I wake myself.","“Où est…?” asks where something is."]};
-if(window.speechSynthesis){const speak=speechSynthesis.speak.bind(speechSynthesis);
-speechSynthesis.speak=u=>{const v=speechSynthesis.getVoices().find(v=>v.lang.replace("_","-")===u.lang);if(v)u.voice=v;window.duck&&duck(.2);u.onend=u.onerror=()=>window.duck&&duck(1);speak(u)}}
+const synth=window.speechSynthesis;let voices=[],held;
+function voiceNote(t){let n=document.getElementById("vnote");if(!n){n=document.createElement("div");n.id="vnote";document.body.append(n)}n.textContent=t;n.hidden=false;clearTimeout(n.timer);n.timer=setTimeout(()=>n.hidden=true,6000)}
+if(synth){const lv=()=>voices=synth.getVoices();lv();synth.onvoiceschanged=lv;
+const speak=synth.speak.bind(synth);
+synth.speak=u=>{if(!voices.length)lv();const code=u.lang.slice(0,2),tag=v=>v.lang.replace("_","-");
+const v=voices.find(v=>tag(v)===u.lang)||voices.find(v=>tag(v).startsWith(code));
+if(v)u.voice=v;else if(voices.length)return voiceNote("No "+(code==="es"?"Spanish":"French")+" voice on this phone. Add it in your Text-to-speech settings.");
+held=u;u.onstart=()=>window.duck&&duck(.15);u.onend=u.onerror=()=>window.duck&&duck(1);setTimeout(()=>{synth.resume();speak(u)},80)}}
+else document.addEventListener("click",e=>{if(/🔊|🐢|Listen/.test(e.target.textContent))voiceNote("This browser can’t play voices. Open the site in Chrome.")});
 const KEYS=["lbpath","lbwins","lbduel","lbmiss","lbstreak","lbscn","lbclass"];
 board.after(mk("button","💾 Copy save code","unit ghost-button",()=>prompt("Copy this code and keep it safe:",btoa(encodeURIComponent(JSON.stringify(Object.fromEntries(KEYS.map(k=>[k,localStorage.getItem(k)]))))))),mk("button","📥 Restore from code","unit ghost-button",()=>{const c=prompt("Paste your save code:");if(!c)return;try{const d=JSON.parse(decodeURIComponent(atob(c.trim())));KEYS.forEach(k=>d[k]&&localStorage.setItem(k,d[k]));location.reload()}catch(e){alert("That code didn’t work.")}}));
 const CLASS={es:[
@@ -456,10 +464,12 @@ function classes(){const l=currentLang,n=cls[l];
 room.replaceChildren(mk("div",(l==="es"?"SPANISH":"FRENCH")+" • BEGINNER CLASS","card-label"),...CLASS[l].map((c,i)=>{const b=mk("button",(i<n?"✓ ":i>n?"🔒 ":"★ ")+(i+1)+". "+c[0],"unit "+(i===n?"chrome-button":"ghost-button"),()=>teach(i));b.disabled=i>n;return b}))}
 function teach(i){const [title,text,ex,qs]=CLASS[currentLang][i];
 room.replaceChildren(mk("div","CHAPTER "+(i+1),"card-label"),mk("div",title,"card-title"),mk("p",text,"flashcard-hint"),mk("div","Tap an example to hear it","card-label"),...ex.split("|").map(e=>{const [a,m]=e.split("=");return mk("button","🔊 "+a+" · "+m,"unit ghost-button",()=>say(a))}),mk("button","Practise this chapter","unit chrome-button",()=>check(i,0)),mk("button","All chapters","unit ghost-button",classes))}
-function check(i,q){const qs=CLASS[currentLang][i][3];
-if(q===qs.length){if(cls[currentLang]===i){cls[currentLang]++;keep("lbclass",cls)}mark();return room.replaceChildren(mk("div","🎉 Chapter complete!","flashcard-word"),mk("button","Continue","chrome-button",classes))}
-const [ask,right,...wrong]=qs[q],msg=mk("div","","flashcard-hint");
-room.replaceChildren(mk("div","QUESTION "+(q+1)+" OF "+qs.length,"card-label"),mk("div",ask,"card-title"),...mix([right,...wrong]).map(o=>mk("button",o,"unit ghost-button",()=>{if(o===right)check(i,q+1);else msg.textContent="❌ Not quite. Try again, or reread the lesson."})),msg,mk("button","📖 Reread lesson","unit ghost-button",()=>teach(i)))}
+function check(i,q,right=0){const qs=CLASS[currentLang][i][3];
+if(q===qs.length){const pct=Math.round(right/qs.length*100),ok=pct>=80;if(ok){if(cls[currentLang]===i){cls[currentLang]++;keep("lbclass",cls)}mark()}
+return room.replaceChildren(mk("div",pct+"%","flashcard-word"),mk("div",ok?"🎉 Chapter passed!":"You need 80% to unlock the next chapter.","flashcard-hint"),mk("button",ok?"Continue":"Read it again","chrome-button",ok?classes:()=>teach(i)))}
+const [ask,answer,...wrong]=qs[q];let done1=false;
+room.replaceChildren(mk("div","QUESTION "+(q+1)+" OF "+qs.length,"card-label"),mk("div",ask,"card-title"),...mix([answer,...wrong]).map(o=>mk("button",o,"unit ghost-button",ev=>{if(done1)return;done1=true;const ok=o===answer;ev.currentTarget.style.background=ok?"#1f7a4d":"#a32d45";
+if(!ok)[...room.querySelectorAll("button")].find(b=>b.textContent===answer).style.background="#1f7a4d";setTimeout(()=>check(i,q+1,right+ok),900)})))}
 classes();path();scnLobby();lobby();score();
 </script>
 <button id="music" class="chrome-button" style="position:fixed;right:16px;bottom:16px;z-index:60">🎷</button>
